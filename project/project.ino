@@ -11,6 +11,7 @@
 #include "secrets.h"
 #include "WiFi.hpp"
 #include "HTTP.hpp"
+#include "TouchInput.hpp"
 
 
 
@@ -283,6 +284,9 @@ void setup()
   beginLvglHelper(amoled);   // init LVGL for this board
 
   create_ui();
+
+  touch_input_init();
+
   int8_t WiFi_code = connect_wifi(); // for future error handling 
 }
 
