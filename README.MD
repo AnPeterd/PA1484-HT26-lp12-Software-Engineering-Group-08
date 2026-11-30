@@ -77,10 +77,25 @@ pio device monitor
 ```
 
 
-## Current Status
 
-WIP (Work in progress)
-For additional info please check the Scrum board project in the "Projects" tab.
+## Features
+
+- [x] US1.1: As a user, I want to see a starting screen displaying the project name, current program version, group number, and members' names. [3 pt]
+- [x] US 1.2A: As a user, I want to see the departure screen showing demo departure data: departure time, line, destination, and departure status for five destinations in Karlskrona, including Campus Gräsvik and Karlskrona Centralstation.[5 pt]
+- [x] US1.2B: As a user, I want to see the departure screen showing departure data: departure time, line, destination, and departure status for any destinations in Karlskrona using live data from Trafiklab (https://www.trafikla b.se/sv/api/our-apis/trafiklab-realtime-apis/) .[13 pt]
+- [x] US2.1: As a user, I want to navigate between different screens by sliding a finger over the touchscreen [13 pt]
+- [x] US3.1: As a user, I want to access a settings screen. [3 pt]
+- [x] US3.2A: As a user, I want to select different stops from US1.2A. [3 pt]
+- [x] US3.3: As a user, I want to select a transport type (bus, train, ferry, and all) using a dropdown. [2 pt]
+- [x] US3.4: As a user, I want to save my current settings as the default and have them restored when the device restarts. [8 pt]
+- [x] US3.5: As a user, I want to reset my current settings to the stored default settings. [5 pt]
+- [x] US4.1: As a user, I want the live departure data to update automatically in 60 seconds [3 pt]
+- [x] US4.2: As a user, I want to manually refresh the departure data. [5 pt]
+- [x] US4.3: As a user, I want to see the current Wi-Fi connection and live data status on the settings screen. [5 pt]
+- [x] US5.1: As a user, I want to access a journey selection screen. [5 sp]
+- [ ] US5.2: As a user, I want to select a starting stop and a final destination stop [2 sp]
+- [ ] US5.3: As a user, I want to see the top 5 matching journeys that show the departure time for each intermediate stop where I must change transportation. [12 sp]
+
 
 ## Hardware
 
@@ -104,7 +119,8 @@ The project runs on:
 ### The UI module:
 
 ### The Network module:
-
+The Network module is divided into 2 submodules - WiFi module and HTTP module. The WiFi module handles establishing and 	maintaining a connection to a given WiFi network using WiFi.h library. Additionally the WiFi module is capable of automatic troubleshooting. Available recovery measures are: Timeouts, rebooting of the WiFi module, reconnecting and searching for and connecting to open WiFi networks nearby. 
+The HTTP module is responsible for communicating with external APIs and forwards the incoming data to Data Parsing module. A link to relevant API is generated in real time and using HTTPClient.h library a connection to the API is established. The resulting data stream is sent to the Data Parsing module. Additionally the HTTP module has some automated troubleshooting measures, including different scenarios for specific HTTP codes, initiating WiFi troubleshooting, timeouts and 	request retries.  
 ### The Input module:
 
 ### The Data Parsing module:
@@ -115,6 +131,7 @@ It handles the incoming data by reading API streams with Arduino-Json, and later
 ### The Settings storage module:
 
 #### System Integration:
+The main 
 
 
 ## Supported Locations / Data
