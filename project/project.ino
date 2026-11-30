@@ -55,7 +55,7 @@ static lv_obj_t *btn_refresh = NULL;
 static lv_obj_t *lbl_wifi_status = NULL;
 static lv_obj_t *lbl_live_status = NULL;
 
-const String DEFAULT_STOP = "Campus Gräsvik";
+const String DEFAULT_STOP = STOPS[0].name;
 const String DEFAULT_TRANSPORT = "All Transport Types";
 
 String current_stop_name = DEFAULT_STOP;
@@ -446,7 +446,20 @@ static void create_ui()
     lv_obj_align(lbl_live_status, LV_ALIGN_TOP_MID, 0, 55);
 
     dropdown_stops = lv_dropdown_create(t_settings);
-    lv_dropdown_set_options(dropdown_stops, "Campus Gräsvik\nKarlskrona Centralstation\nKarlskrona Centrum\nKungsplan\nBergåsa Station");
+
+    //lv_dropdown_set_options(dropdown_stops, "Campus Gräsvik\nKarlskrona Centralstation\nKarlskrona Centrum\nKungsplan\nBergåsa Station");
+    //Dynamic stop selection options
+    String stop_select = "";
+    for (size_t i = 0; i < STOP_COUNT; i++)
+    {
+        if (i > 0)
+        {
+            stop_select += "\n";
+        }
+        stop_select += STOPS[i].name;
+    }
+
+    lv_dropdown_set_options(dropdown_stops, stop_select.c_str());
     lv_obj_t *list = lv_dropdown_get_list(dropdown_stops);
 
     lv_obj_set_style_text_font(list, &montserrat_swedish_16, 0);
@@ -681,11 +694,8 @@ void loadSettings()
     uint32_t latestStop = saved_settings.loadUInt("latestStop", 0);
     uint32_t latestTransport = saved_settings.loadUInt("latestTransport", 0);
 
-    if (latestStop >= 5) {
-        latestStop = 0;
-    }
+    if (latestStop >= STOP_COUNT) {latestStop = 0;}
     selectStop(latestStop);
-    if (latestStop >= 5) {latestStop = 0;}
     ui_set_current_stop(currentStop.name);
     lv_dropdown_set_selected(dropdown_stops, latestStop);
     
@@ -739,12 +749,12 @@ void setup()
     );
         
     
-    int8_t WiFi_code = connect_wifi(); // if WiFi_code != 1 -> WiFi not connected (for 4.3)
+    int16_t WiFi_code = connect_wifi(); // if WiFi_code != 1 -> WiFi not connected (for 4.3)
     
     loadSettings();
 
     //testing journey request
-    int8_t route_status = route_refresh(STOPS[6].id, STOPS[5].id, currentJourneys);
+    int16_t route_status = route_refresh(STOPS[6].id, STOPS[5].id, currentJourneys);
     Serial.println( route_status); 
     Serial.println(currentJourneys.getCount());
 
