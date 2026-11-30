@@ -450,10 +450,8 @@ static void create_ui()
     lv_obj_t *list = lv_dropdown_get_list(dropdown_stops);
 
     lv_obj_set_style_text_font(list, &montserrat_swedish_16, 0);
-    // lv_obj_set_style_text_font(list, &lv_font_montserrat_16, 0);
 
     lv_obj_set_style_text_font(dropdown_stops, &montserrat_swedish_16, LV_PART_MAIN);
-    // lv_obj_set_style_text_font(dropdown_stops, &lv_font_montserrat_16, LV_PART_MAIN);
 
     lv_obj_set_style_text_font(dropdown_stops,LV_FONT_DEFAULT, LV_PART_INDICATOR);
     lv_obj_set_size(dropdown_stops, 230, 55);

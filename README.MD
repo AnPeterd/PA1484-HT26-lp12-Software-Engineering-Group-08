@@ -13,6 +13,8 @@ Software Engineering project developed by Group 08 at Blekinge Institute of Tech
 
 The system does... [describe what the system does]
 
+The system shows available live departures for five stops in Karlskrona (Campus Gräsvik, Karlskrona Centralstation, Karlskrona Centrum, Kungsplan and Bergåsa Station). The transport modes for the stops are (All Transport Types, Bus, Train, Ferry and Taxi). Current stop and transport mode are able to be changed in the settings screen to view different timetables for different stops.
+
 ## Requirements
 
 The system requires an available Wi-Fi connection as well as 2 Trafiklab API keys:
@@ -100,8 +102,10 @@ The project runs on:
 ## System Architecture
 
 [Short explanation of the architecture.]
+The system is built as a modular architecture, where the different modules are UI, Touch input, Data analyzer, API and Network handler, and App state (DevOps).
 
 ### The UI module:
+This module is built in itself on a modular architecture. Nearly all of the different buttons and operations in the code have their own functions for the reason to be reusable and DRY (Don't Repeat Yourself). To avoid memory fragmentation in the heap snprintf() was used in places of the code where the label was prone to changes. This module also tries to make the code easier to read and faster to search, by adding explanatory comments above the function declaration and sometimes in the function as well. It is done for the reason of understanding the codes/functions objective of how it should/can be used after it has been created.
 
 ### The Network module:
 
