@@ -2,6 +2,43 @@
 #include "WiFi.hpp"
 #include "secrets.h"
 
+
+//Universal timeout function
+bool wifi_wait(uint32_t timeout)
+{
+    const uint32_t start = millis();
+
+    while (WiFi.status() != WL_CONNECTED)
+    {
+        if (millis() - start >= timeout)
+            return false;
+
+        delay(100);
+    }
+
+    return true;
+}
+
+
+bool connect_open_wifi()
+{
+    int count = WiFi.scanNetworks();
+
+    for (int i = 0; i < count; i++)
+    {
+        if (WiFi.encryptionType(i) == WIFI_AUTH_OPEN)
+        {
+            String ssid = WiFi.SSID(i);
+            WiFi.scanDelete();
+            WiFi.begin(ssid.c_str());
+            return wifi_wait();
+        }
+    }
+
+    WiFi.scanDelete();
+    return false;
+}
+
 void wifi_reboot()
 {
             WiFi.disconnect(true);
@@ -10,9 +47,9 @@ void wifi_reboot()
             delay(100); // this can be changed if needed
 
             WiFi.mode(WIFI_STA);
-            WiFi.begin(WIFI_SSID, WIFI_PASSWORD); //
+            WiFi.begin(WIFI_SSID, WIFI_PASSWORD); 
 
-            delay (1000); //giving some extra time
+            delay (5000); //giving some extra time
 }
 void wifi_shutdown()
 {
@@ -29,37 +66,69 @@ bool troubleshoot_network() //auto-troubleshhoting function for WiFi
     }
     else
     {
-        wl_status_t current_status = WiFi.status();
-        for (int i = 1; i <4 && current_status != WL_CONNECTED; i++)
+        for (int i = 1; i <4 && WiFi.status() != WL_CONNECTED; i++)
         {
-            switch (current_status)
+            switch (WiFi.status())
             {
-                case (WL_IDLE_STATUS): // first toubleshooting for this one is simply waitnig
+                case WL_IDLE_STATUS:
+                Serial.println("Waiting for WiFi connection");
+                wifi_wait(i * 2000);
+                break;
+
+                case WL_NO_SSID_AVAIL:
+                Serial.println("Configured WiFi network not found");
+                WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+                wifi_wait(3000);
+                break;
+
+                case WL_SCAN_COMPLETED://Never suppose to happen actually
+                Serial.println("WiFi scan completed");
+                WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+                wifi_wait(3000);
+                break;
+                
+                case WL_DISCONNECTED:
+                case WL_CONNECTION_LOST:
+                Serial.println("WiFi connection lost");
+                if (wifi_wait(2000))
                 {
-                    const uint32_t start = millis(); //potential problem here!
-                    while (WiFi.status() == WL_IDLE_STATUS && (millis() - start) < i*2000) {
-                        delay(i*100);//progressivly longer waitig time
-                    }
-                    if (WiFi.status() == WL_IDLE_STATUS && i>2)
-                    {
-                        wifi_reboot(); //rebooting if waiting did not work
-                    }
-                    break;
+                    return true;
                 }
+                WiFi.reconnect();
+                wifi_wait(3000);
+                break;
 
-                    //some other statuses are going to be here
+                case WL_CONNECT_FAILED:
+                Serial.println("WiFi connection failed");
+                WiFi.disconnect();
+                WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+                wifi_wait(3000);
+                break;
+
                 default:
-                wifi_reboot();// for rare or unclear conditions - the only seafe option is rebooting
+                wifi_reboot();
+                wifi_wait(i*2000);
+                if(WiFi.status() == WL_CONNECTED)
+                {
+                    return true;
+                }
+                break;// for rare or unclear conditions - rebooting + attempting to connect to something else
             }
-
-            current_status = WiFi.status();
-        }
-
-        if (WiFi.status() == WL_CONNECTED)
-        {
+            if (WiFi.status() == WL_CONNECTED)
+            {
             return true;
+            }
         }
-        return false;
+        //Final recovery attempt
+        wifi_reboot();
+
+        if (wifi_wait(5000))
+        return true;
+
+        // Fallback network
+        WiFi.disconnect();
+
+        return connect_open_wifi();
 
     }
 
