@@ -2,51 +2,33 @@
 #include "TouchInput.hpp"
 #include <Arduino.h>
 
+// Stores the latest user input event
 static InputEvent current_event = INPUT_NONE;
 
+// Stores the user's selected values
 static char selected_stop[64] = "";
 static char selected_transport[32] = "";
+static char selected_destination[128] = "";
 
 
-// Reads touch coordinates and checks the button area
+// Registers which button was pressed
 static void button_pressed(
     lv_event_t *e,
     InputEvent event,
     const char *event_name
 )
 {
-    lv_obj_t *object = lv_event_get_target(e);
-    lv_indev_t *touch = lv_indev_get_act();
-
-    if (touch == NULL)
-    {
-        return;
-    }
-
-    lv_point_t point;
-    lv_indev_get_point(touch, &point);
-
-    lv_area_t area;
-    lv_obj_get_coords(object, &area);
-
-    if (point.x >= area.x1 &&
-        point.x <= area.x2 &&
-        point.y >= area.y1 &&
-        point.y <= area.y2)
     {
         current_event = event;
 
-        Serial.print("Touch X: ");
-        Serial.print(point.x);
-        Serial.print(" Y: ");
-        Serial.print(point.y);
-        Serial.print(" Input: ");
+        Serial.print("Input: ");
         Serial.println(event_name);
     }
 }
 
 
 // Button events
+// Each function identifies which button was pressed
 static void settings_pressed(lv_event_t *e)
 {
     button_pressed(e, SETTINGS_BUTTON, "SETTINGS_BUTTON");
@@ -69,6 +51,7 @@ static void refresh_pressed(lv_event_t *e)
 
 
 // Stop dropdown
+// Reads and stores the selected stop
 static void stop_changed(lv_event_t *e)
 {
     lv_obj_t *object = lv_event_get_target(e);
@@ -103,15 +86,60 @@ static void transport_changed(lv_event_t *e)
     Serial.println(selected_transport);
 }
 
+// Departure table
+static void departure_selected(lv_event_t *e)
+{
+    lv_obj_t *table = lv_event_get_target(e);
+
+    uint16_t row = LV_TABLE_CELL_NONE;
+    uint16_t col = LV_TABLE_CELL_NONE;
+
+    lv_table_get_selected_cell(table, &row, &col);
+
+    // Ignore header and invalid rows
+    if (row == LV_TABLE_CELL_NONE ||
+        row == 0 ||
+        row >= lv_table_get_row_cnt(table))
+    {
+        return;
+    }
+
+    // Get selected destination
+    const char *destination =
+        lv_table_get_cell_value(table, row, 2);
+
+    // Ignore empty departures
+    if (destination == NULL ||
+        destination[0] == '\0' ||
+        strcmp(destination, "No departures") == 0)
+    {
+        return;
+    }
+
+    // Store selected destination
+    snprintf(selected_destination,
+             sizeof(selected_destination),
+             "%s", destination);
+
+    current_event = DEPARTURE_SELECTED;
+
+    Serial.print("Input: DEPARTURE_SELECTED | Destination: ");
+    Serial.println(selected_destination);
+}
+
 
 // Connect Touch/Input to existing UI objects
+// Registers event callbacks for buttons, dropdowns and the departure table
 void touch_input_init(
+    //Register 
     lv_obj_t *btn_set,
     lv_obj_t *btn_save,
     lv_obj_t *btn_reset,
     lv_obj_t *btn_refresh,
     lv_obj_t *dropdown_stops,
-    lv_obj_t *dropdown_transport
+    lv_obj_t *dropdown_transport,
+    lv_obj_t *dep_table
+
 )
 {
     current_event = INPUT_NONE;
@@ -141,7 +169,7 @@ void touch_input_init(
         lv_obj_add_event_cb(
             btn_reset,
             reset_pressed,
-            LV_EVENT_CLICKED,
+            LV_EVENT_PRESSED,
             NULL
         );
     }
@@ -187,6 +215,18 @@ void touch_input_init(
             sizeof(selected_transport)
         );
     }
+    
+    if (dep_table != NULL)
+    {
+    lv_obj_add_flag(dep_table, LV_OBJ_FLAG_CLICKABLE);
+
+    lv_obj_add_event_cb(
+        dep_table,
+        departure_selected,
+        LV_EVENT_VALUE_CHANGED,
+        NULL
+    );
+    }
 
     Serial.println("Touch input ready");
 }
@@ -220,4 +260,10 @@ const char* touch_input_get_selected_stop()
 const char* touch_input_get_selected_transport()
 {
     return selected_transport;
+}
+
+// Get the selected destination
+const char* touch_input_get_selected_destination()
+{
+    return selected_destination;
 }
