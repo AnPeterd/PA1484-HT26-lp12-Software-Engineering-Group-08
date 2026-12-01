@@ -6,8 +6,6 @@ Software Engineering project developed by Group 08 at Blekinge Institute of Tech
 
 ## Overview
 
-The system does... [describe what the system does]
-
 The system shows available live departures for five stops in Karlskrona (Campus Gräsvik, Karlskrona Centralstation, Karlskrona Centrum, Kungsplan and Bergåsa Station). The transport modes for the stops are (All Transport Types, Bus, Train, Ferry and Taxi). Current stop and transport mode are able to be changed in the settings screen to view different timetables for different stops.
 
 ## Requirements
@@ -111,7 +109,6 @@ The project runs on:
 
 ## System Architecture
 
-[Short explanation of the architecture.]
 The system is built as a modular architecture, where the different modules are UI, Touch input, Data analyzer, API and Network handler, and App state (DevOps).
 
 ### The UI module:
@@ -154,14 +151,6 @@ The following stops are currently supported:
 | Lyckeby centrum | 740000663 |
 | Ronneby resecentrum | 740000069 |
 
-
-## Development Workflow
-
-[Something here if needed]
-
-## Testing
-
-The project was tested using: 
 
 ## Team
 
