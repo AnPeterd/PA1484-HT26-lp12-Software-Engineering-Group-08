@@ -13,17 +13,14 @@ static char selected_destination[128] = "";
 
 // Registers which button was pressed
 static void button_pressed(
-    lv_event_t *e,
     InputEvent event,
     const char *event_name
 )
 {
-    {
-        current_event = event;
+    current_event = event;
 
-        Serial.print("Input: ");
-        Serial.println(event_name);
-    }
+    Serial.print("Input: ");
+    Serial.println(event_name);
 }
 
 
@@ -31,22 +28,22 @@ static void button_pressed(
 // Each function identifies which button was pressed
 static void settings_pressed(lv_event_t *e)
 {
-    button_pressed(e, SETTINGS_BUTTON, "SETTINGS_BUTTON");
+    button_pressed(SETTINGS_BUTTON, "SETTINGS_BUTTON");
 }
 
 static void save_pressed(lv_event_t *e)
 {
-    button_pressed(e, SAVE_BUTTON, "SAVE_BUTTON");
+    button_pressed(SAVE_BUTTON, "SAVE_BUTTON");
 }
 
 static void reset_pressed(lv_event_t *e)
 {
-    button_pressed(e, RESET_BUTTON, "RESET_BUTTON");
+    button_pressed(RESET_BUTTON, "RESET_BUTTON");
 }
 
 static void refresh_pressed(lv_event_t *e)
 {
-    button_pressed(e, REFRESH_BUTTON, "REFRESH_BUTTON");
+    button_pressed(REFRESH_BUTTON, "REFRESH_BUTTON");
 }
 
 
@@ -131,7 +128,6 @@ static void departure_selected(lv_event_t *e)
 // Connect Touch/Input to existing UI objects
 // Registers event callbacks for buttons, dropdowns and the departure table
 void touch_input_init(
-    //Register 
     lv_obj_t *btn_set,
     lv_obj_t *btn_save,
     lv_obj_t *btn_reset,
@@ -239,7 +235,7 @@ bool touch_input_has_event()
 }
 
 
-// Get latest input
+// Returns the latest input event and clears it after reading
 InputEvent touch_input_get_event()
 {
     InputEvent event = current_event;

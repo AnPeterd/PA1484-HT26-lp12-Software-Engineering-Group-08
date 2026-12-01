@@ -120,7 +120,10 @@ This module is built in itself on a modular architecture. Nearly all of the diff
 ### The Network module:
 The Network module is divided into 2 submodules - WiFi module and HTTP module. The WiFi module handles establishing and 	maintaining a connection to a given WiFi network using WiFi.h library. Additionally the WiFi module is capable of automatic troubleshooting. Available recovery measures are: Timeouts, rebooting of the WiFi module, reconnecting and searching for and connecting to open WiFi networks nearby. 
 The HTTP module is responsible for communicating with external APIs and forwards the incoming data to Data Parsing module. A link to relevant API is generated in real time and using HTTPClient.h library a connection to the API is established. The resulting data stream is sent to the Data Parsing module. Additionally the HTTP module has some automated troubleshooting measures, including different scenarios for specific HTTP codes, initiating WiFi troubleshooting, timeouts and 	request retries.  
+
 ### The Input module:
+The Input module handles user interactions with the touchscreen using the LVGL library. It detects when the user presses the Settings, Save, Reset and Refresh buttons, changes the selected stop or transport type, or selects a departure from the table. The module uses LVGL event callbacks to handle these interactions. Each button has its own function to identify which button was pressed, while the dropdown functions read and store the selected stop or transport type.
+When a departure is selected, the module reads the destination from the table and ignores the header and empty rows. The latest input event is stored until the main program reads it. After reading, the event is cleared so it is not processed again. The selected stop, transport type and destination are also stored so the main program can access them when needed.
 
 ### The Data Parsing module:
 This module handles JSON data recieved from the Trafiklab API and stores the nessecary information in C++ objects, these objects are then used by the application to access the Trafiklab API data in a simple and effective way. 
