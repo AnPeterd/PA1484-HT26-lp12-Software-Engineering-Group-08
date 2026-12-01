@@ -562,7 +562,7 @@ void ui_update_departure_table(const StopData *stopData) {
         }
     }
 
-    lv_obj_set_style_text_font(dep_table, &montserrat_swedish_14, LV_PART_ITEMS);
+    lv_obj_set_style_text_font(dep_table, &montserrat_swedish_16, LV_PART_ITEMS);
 }
 
 
