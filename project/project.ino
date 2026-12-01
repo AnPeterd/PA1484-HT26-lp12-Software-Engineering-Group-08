@@ -655,6 +655,10 @@ void applySettings()
 {
     currentDepartures = StopData{currentStop.name,currentStop.id};
     ui_update_departure_table(&currentDepartures);
+    
+    // Update screen first
+    lv_refr_now(NULL);
+    
     refreshNow();
     
     return;
@@ -745,7 +749,8 @@ void setup()
         btn_reset,
         btn_refresh,
         dropdown_stops,
-        dropdown_transport
+        dropdown_transport,
+        dep_table
     );
         
     
