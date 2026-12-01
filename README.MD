@@ -1,8 +1,3 @@
-#  THIS IS A TEMPLATE
-
-> **This document is not final.** 
->
-> Please fill in the sections relevant to your part
 # Public Transport Information and Interaction on ESP32
 
 Software Engineering project developed by Group 08 at Blekinge Institute of Technology.
@@ -137,9 +132,6 @@ The Settings storage module handles saving and loading user settings which they 
 The built-in Preferences.h library is used as a base to store data, it provides access to the ESP32 board's non-volatile memory (NVS), so the settings can be restored after powering off or/and rebooting the board.
 Also was created a custom class MemorySaver. Its purpose is to make convenient interaction between the storage and other modules. It has easily extensible methods for saving and reading different values using the key-value principle (working almost like a familiar dictionary or map).
 So when the device starts up, this module is responsible for loading the saved values of stops and transport types from NVS. These values are used for restoring the previous app state and are displayed in the interface of settings after restoring. In addition, user can use the restore settings button to return the last saved values, without having to select them again by hand.
-
-#### System Integration:
-The main 
 
 
 ## Supported Locations / Data
