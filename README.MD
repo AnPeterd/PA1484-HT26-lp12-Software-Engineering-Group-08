@@ -3,6 +3,13 @@
 Software Engineering project developed by Group 08 at Blekinge Institute of Technology.
 
 
+
+## Overview
+
+The system does... [describe what the system does]
+
+The system shows available live departures for five stops in Karlskrona (Campus Gräsvik, Karlskrona Centralstation, Karlskrona Centrum, Kungsplan and Bergåsa Station). The transport modes for the stops are (All Transport Types, Bus, Train, Ferry and Taxi). Current stop and transport mode are able to be changed in the settings screen to view different timetables for different stops.
+
 ## Requirements
 
 The system requires an available Wi-Fi connection as well as 2 Trafiklab API keys:
@@ -104,7 +111,11 @@ The project runs on:
 
 ## System Architecture
 
+[Short explanation of the architecture.]
+The system is built as a modular architecture, where the different modules are UI, Touch input, Data analyzer, API and Network handler, and App state (DevOps).
+
 ### The UI module:
+This module is built in itself on a modular architecture. Nearly all of the different buttons and operations in the code have their own functions for the reason to be reusable and DRY (Don't Repeat Yourself). To avoid memory fragmentation in the heap snprintf() was used in places of the code where the label was prone to changes. This module also tries to make the code easier to read and faster to search, by adding explanatory comments above the function declaration and sometimes in the function as well. It is done for the reason of understanding the codes/functions objective of how it should/can be used after it has been created.
 
 ### The Network module:
 The Network module is divided into 2 submodules - WiFi module and HTTP module. The WiFi module handles establishing and 	maintaining a connection to a given WiFi network using WiFi.h library. Additionally the WiFi module is capable of automatic troubleshooting. Available recovery measures are: Timeouts, rebooting of the WiFi module, reconnecting and searching for and connecting to open WiFi networks nearby. 
@@ -117,6 +128,10 @@ It handles the incoming data by reading API streams with Arduino-Json, and later
 
 
 ### The Settings storage module:
+The Settings storage module handles saving and loading user settings which they have selected before (stops and transport types).
+The built-in Preferences.h library is used as a base to store data, it provides access to the ESP32 board's non-volatile memory (NVS), so the settings can be restored after powering off or/and rebooting the board.
+Also was created a custom class MemorySaver. Its purpose is to make convenient interaction between the storage and other modules. It has easily extensible methods for saving and reading different values using the key-value principle (working almost like a familiar dictionary or map).
+So when the device starts up, this module is responsible for loading the saved values of stops and transport types from NVS. These values are used for restoring the previous app state and are displayed in the interface of settings after restoring. In addition, user can use the restore settings button to return the last saved values, without having to select them again by hand.
 
 
 ## Supported Locations / Data
