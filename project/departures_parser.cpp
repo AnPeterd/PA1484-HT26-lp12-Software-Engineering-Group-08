@@ -29,7 +29,8 @@ bool parseDepartures(Stream& input, StopData& result, const String& selectedTran
     if (filter != "ALL" &&
         filter != "BUS" &&
         filter != "TRAIN" &&
-        filter != "BOAT")
+        filter != "BOAT" &&
+        filter != "TAXI")
     {
         return false;
     }

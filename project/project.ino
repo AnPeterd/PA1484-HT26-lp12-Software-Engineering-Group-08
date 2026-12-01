@@ -692,7 +692,8 @@ void loadSettings()
         "All Transport Types",
         "Bus",
         "Train",
-        "Ferry"
+        "Ferry",
+        "Taxi"
     };
 
     uint32_t latestStop = saved_settings.loadUInt("latestStop", 0);
@@ -703,7 +704,7 @@ void loadSettings()
     ui_set_current_stop(currentStop.name);
     lv_dropdown_set_selected(dropdown_stops, latestStop);
     
-    if (latestTransport >= 4) {latestTransport = 0;}
+    if (latestTransport >= 5) {latestTransport = 0;}
 
     // current_transport_type = labels[latestTransport];
     ui_set_current_transport(labels[latestTransport]);
@@ -852,10 +853,10 @@ switch (status)
                     "All Transport Types",
                     "Bus",
                     "Train",
-                    "Ferry"
+                    "Ferry",
+                    "Taxi"
                 };
-                
-                if (index < 4)
+                if (index < 5)
                 {
                     //Changing current transport type data
                     ui_set_current_transport(labels[index]);
