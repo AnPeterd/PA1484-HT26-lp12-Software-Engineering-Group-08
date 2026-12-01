@@ -3,7 +3,15 @@
 #include "secrets.h"
 
 
-//Universal timeout function
+/* Waits for a WiFi connection.
+
+Arguments:
+timeout - uint32_t, maximum waiting time in milliseconds.
+
+Return:
+- true - Connected
+- false - Timeout reached
+*/
 bool wifi_wait(uint32_t timeout)
 {
     const uint32_t start = millis();
@@ -19,7 +27,13 @@ bool wifi_wait(uint32_t timeout)
     return true;
 }
 
+/* Searches for and attempts to connect to an open WiFi network.
+(Experimental function, not in any of the US)
 
+Return:
+- true - Connected
+- false - Connection failed or no open network found
+*/
 bool connect_open_wifi()
 {
     int count = WiFi.scanNetworks();
@@ -39,6 +53,7 @@ bool connect_open_wifi()
     return false;
 }
 
+// Restarts the WiFi module and attempts to reconnect to the configured network.
 void wifi_reboot()
 {
             WiFi.disconnect(true);
@@ -51,12 +66,21 @@ void wifi_reboot()
 
             delay (5000); //giving some extra time
 }
+
+// Disconnects from the current network and disables WiFi.
 void wifi_shutdown()
 {
    WiFi.disconnect(true);
    WiFi.mode(WIFI_OFF); //for now this is enough
 }
 
+/* Attempts to restore the WiFi connection based on its current status.
+Freezes UI when active.
+
+Return:
+- true - Connection available
+- false - Recovery failed
+*/
 bool troubleshoot_network() //auto-troubleshhoting function for WiFi
 {
     if (WiFi.status() == WL_CONNECTED)

@@ -1,17 +1,7 @@
-#  THIS IS A TEMPLATE
-
-> **This document is not final.** 
->
-> Please fill in the sections relevant to your part
 # Public Transport Information and Interaction on ESP32
 
 Software Engineering project developed by Group 08 at Blekinge Institute of Technology.
 
-
-
-## Overview
-
-The system does... [describe what the system does]
 
 ## Requirements
 
@@ -114,8 +104,6 @@ The project runs on:
 
 ## System Architecture
 
-[Short explanation of the architecture.]
-
 ### The UI module:
 
 ### The Network module:
@@ -129,9 +117,6 @@ It handles the incoming data by reading API streams with Arduino-Json, and later
 
 
 ### The Settings storage module:
-
-#### System Integration:
-The main 
 
 
 ## Supported Locations / Data

@@ -643,7 +643,7 @@ static int8_t connect_wifi()
 //Data updating function connected to manual update button and automatic data
 void refreshNow()
 {
-    int8_t status = refresh_departures(currentStop.id, currentDepartures, String(current_transport_type.c_str()));
+    int16_t status = refresh_departures(currentStop.id, currentDepartures, String(current_transport_type.c_str()));
 
     if (status == 2)
         ui_update_departure_table(&currentDepartures);
@@ -754,7 +754,7 @@ void setup()
     int16_t WiFi_code = connect_wifi(); // if WiFi_code != 1 -> WiFi not connected (for 4.3)
     
     loadSettings();
-
+    /*
     //testing journey request
     int16_t route_status = route_refresh(STOPS[6].id, STOPS[5].id, currentJourneys);
     Serial.println( route_status); 
@@ -771,12 +771,37 @@ void setup()
         Serial.println(journey->getDestinationTime());
         Serial.println(journey->getLegCount());
     }
+    */
     }
 
 // Must have function: Loop runs continously on device after setup
 void loop()
 {
 lv_timer_handler();
+//Updating WiFi status
+wl_status_t status = WiFi.status();
+switch (status)
+    {
+        case WL_CONNECTED:
+            ui_update_wifi_status_display("Wi-Fi: Connected");
+            break;
+
+        case WL_NO_SSID_AVAIL:
+            ui_update_wifi_status_display("Wi-Fi: Network not found");
+            break;
+
+        case WL_IDLE_STATUS:
+            ui_update_wifi_status_display("Wi-Fi: Connecting");
+            break;
+
+        case WL_CONNECT_FAILED:
+            ui_update_wifi_status_display("Wi-Fi: Connection failed");
+            break;
+
+        default:
+            ui_update_wifi_status_display("Wi-Fi: Disconnected");
+            break;
+    }
 
     //Implementing TouchInput, revorking loop.
     if (touch_input_has_event())
